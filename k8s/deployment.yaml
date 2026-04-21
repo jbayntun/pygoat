@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spmgoat
+  namespace: spm-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spmgoat
+  template:
+    metadata:
+      labels:
+        app: spmgoat
+    spec:
+      containers:
+        - name: spmgoat
+          image: spmgoat:v1.2.3
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000

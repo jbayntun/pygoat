@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: spmgoat
+  namespace: spm-test
+spec:
+  selector:
+    app: spmgoat
+  ports:
+    - port: 80
+      targetPort: 8000
+  type: ClusterIP

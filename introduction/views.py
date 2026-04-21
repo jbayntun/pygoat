@@ -1234,5 +1234,19 @@ def software_and_data_integrity_failure_lab3(request):
 
 @authentication_decorator
 def A6_discussion(request):
-    
+
     return render(request,"playground/A6/index.html")
+
+
+## --------------------------yaml_load_lab-------------------------------------------------------
+
+@csrf_exempt
+def yaml_load_lab(request):
+    if request.method == "POST":
+        data = request.POST.get("data", "key: value")
+        try:
+            parsed = yaml.load(data)
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=400)
+        return JsonResponse({"parsed": str(parsed)})
+    return JsonResponse({"error": "POST required"}, status=405)
