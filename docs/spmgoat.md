@@ -53,6 +53,9 @@ docker build -t spmgoat:v1.2.3 .
 # 2. Import into k3s (k3s uses containerd, not the Docker daemon)
 docker save spmgoat:v1.2.3 | sudo k3s ctr images import -
 
+# Verify the full image reference (k3s stores as docker.io/library/spmgoat:<version>)
+sudo k3s ctr images list | grep spmgoat
+
 # 3. Create namespace and deploy
 kubectl apply -f k8s/namespace.yaml
 kubectl apply -f k8s/deployment.yaml
@@ -103,7 +106,7 @@ docker save spmgoat:<new-version> | sudo k3s ctr images import -
 ### 4. Update the deployment
 
 ```bash
-kubectl set image deployment/spmgoat spmgoat=spmgoat:<new-version> -n spm-test
+kubectl set image deployment/spmgoat spmgoat=docker.io/library/spmgoat:<new-version> -n spm-test
 kubectl rollout status deployment/spmgoat -n spm-test
 ```
 

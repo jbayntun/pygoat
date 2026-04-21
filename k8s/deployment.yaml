@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: spmgoat
-          image: spmgoat:v1.2.3
+          image: docker.io/library/spmgoat:v1.2.4
           imagePullPolicy: Never
           ports:
             - containerPort: 8000
